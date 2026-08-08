@@ -1,0 +1,11 @@
+{
+  "name": "Viajes PWA",
+  "short_name": "Viajes",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1976d2",
+  "theme_color": "#1976d2",
+  "scope": ".",
+  "description": "Una versión instalable local de Viajes.",
+  "lang": "es"
+}

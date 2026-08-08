@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1976d2" />
+  <title>Viajes PWA</title>
+  <link rel="manifest" href="manifest.json" />
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f2f6fb; color: #111; }
+    header { background: #1976d2; color: white; padding: 24px 16px; text-align: center; }
+    main { padding: 20px; max-width: 640px; margin: 0 auto; }
+    button { background: #1976d2; color: white; border: none; padding: 14px 18px; border-radius: 8px; font-size: 16px; cursor: pointer; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    .card { background: white; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); padding: 18px; margin-bottom: 20px; }
+    .hint { margin-top: 16px; color: #444; line-height: 1.6; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Viajes PWA</h1>
+    <p>Abre esta URL en tu celular y usa el botón Instalar para agregarla localmente.</p>
+  </header>
+  <main>
+    <div class="card">
+      <h2>Instalar app</h2>
+      <p>Pulsa el botón cuando aparezca. Después, la aplicación se agregará a tu dispositivo y podrá ejecutarse localmente sin depender de la nube.</p>
+      <button id="installBtn" disabled>Esperando instalación...</button>
+      <p class="hint">Si no ves el botón, usa el menú del navegador y selecciona "Añadir a la pantalla de inicio".</p>
+    </div>
+    <div class="card">
+      <h2>Cómo funciona</h2>
+      <p>Esta página está preparada como una PWA. Una vez instalada, el contenido se servirá desde el teléfono.</p>
+      <ul>
+        <li>Accede por URL desde tu móvil.</li>
+        <li>Pulsa Instalar.</li>
+        <li>La app quedará disponible en tu pantalla de inicio.</li>
+      </ul>
+    </div>
+  </main>
+  <script>
+    let deferredPrompt;
+    const installBtn = document.getElementById('installBtn');
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      installBtn.textContent = 'Instalar aplicación';
+      installBtn.disabled = false;
+    });
+
+    installBtn.addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      installBtn.textContent = outcome === 'accepted' ? 'Instalado correctamente' : 'Instalación cancelada';
+      installBtn.disabled = true;
+      deferredPrompt = null;
+    });
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js')
+          .catch((error) => console.error('Service Worker registration failed:', error));
+      });
+    }
+  </script>
+</body>
+</html>
