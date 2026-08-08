@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0f172a">
+<title>Viajes - Contador para Motomensajería</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<style>
+  :root {
+    --bg: #0f172a;
+    --card: #16213a;
+    --accent: #facc15;
+    --accent-dark: #ca8a04;
+    --text: #e5e7eb;
+    --muted: #94a3b8;
+    --danger: #ef4444;
+    --ok: #22c55e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #1f2b47;
+  }
+  header h1 {
+    font-size: 18px;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  header h1 .emoji { font-size: 22px; }
+  #settingsBtn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 20px;
+    cursor: pointer;
+    padding: 4px 8px;
+  }
+  main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    gap: 16px;
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  #map {
+    width: 100%;
+    height: 220px;
+    border-radius: 14px;
+    background: #1f2b47 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3C/svg%3E") center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    text-align: center;
+    padding: 12px;
+  }
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 18px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    text-align: center;
+  }
+  .stat .value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .stat .label {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .actions {
+    display: flex;
+    gap: 12px;
+  }
+  button.main-action {
+    flex: 1;
+    padding: 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  #startBtn { background: var(--ok); color: #06210f; }
+  #stopBtn { background: var(--danger); color: #2a0808; }
+  #navBtn {
+    background: #1f2b47;
+    color: var(--text);
+    border: 1px solid #33456e;
+    padding: 14px;
+    border-radius: 12px;
+    text-align: center;
+    text-decoration: none;
+    display: block;
+    font-weight: 600;
+  }
+  .fare-config {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .field label {
+    display: block;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .field input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #33456e;
+    color: var(--text);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  #status {
+    font-size: 13px;
+    color: var(--muted);
+    text-align: center;
+  }
+  dialog {
+    background: var(--card);
+    color: var(--text);
+    border: none;
+    border-radius: 14px;
+    padding: 20px;
+    max-width: 360px;
+    width: 90%;
+  }
+  dialog::backdrop { background: rgba(0,0,0,0.6); }
+  dialog h2 { margin-top: 0; font-size: 16px; }
+  dialog p { font-size: 13px; color: var(--muted); }
+  dialog input {
+    width: 100%;
+    background: #0f172a;
+    border: 1px solid #33456e;
+    color: var(--text);
+    padding: 10px;
+    border-radius: 8px;
+    font-size: 14px;
+    margin-bottom: 14px;
+  }
+  dialog .dialog-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+  }
+  dialog button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  #closeSettings { background: var(--accent); color: #2a2103; }
+  #installBtn {
+    display: none;
+    background: var(--accent-dark);
+    color: #2a2103;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1><span class="emoji">🏍️</span> Contador de Viajes</h1>
+  <button id="settingsBtn" title="Configuración">⚙️</button>
+</header>
+
+<main>
+  <div id="map">El mapa aparece aquí una vez que agregues tu clave de Google Maps en Configuración.</div>
+
+  <div class="card stats">
+    <div class="stat">
+      <div class="value" id="distanceValue">0.00 km</div>
+      <div class="label">Distancia</div>
+    </div>
+    <div class="stat">
+      <div class="value" id="fareValue">$0</div>
+      <div class="label">Tarifa</div>
+    </div>
+  </div>
+
+  <div class="card fare-config">
+    <div class="field">
+      <label for="baseFare">Tarifa base</label>
+      <input type="number" id="baseFare" min="0" step="1">
+    </div>
+    <div class="field">
+      <label for="ratePerKm">Tarifa por km</label>
+      <input type="number" id="ratePerKm" min="0" step="1">
+    </div>
+  </div>
+
+  <div class="actions">
+    <button id="startBtn" class="main-action">Iniciar ruta</button>
+    <button id="stopBtn" class="main-action" style="display:none">Detener ruta</button>
+  </div>
+
+  <a id="navBtn" href="#" target="_blank" rel="noopener">Abrir navegación en Google Maps</a>
+
+  <button id="installBtn">Instalar aplicación</button>
+
+  <div id="status">Listo para iniciar una ruta.</div>
+</main>
+
+<dialog id="settingsDialog">
+  <h2>Configuración</h2>
+  <p>Opcional: agrega tu clave de API de Google Maps para ver el mapa en vivo. La app funciona sin ella usando el GPS del dispositivo.</p>
+  <input type="text" id="apiKeyInput" placeholder="Clave de API de Google Maps (opcional)">
+  <div class="dialog-actions">
+    <button id="closeSettings">Guardar</button>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  var STORAGE = {
+    baseFare: 'viajes_baseFare',
+    ratePerKm: 'viajes_ratePerKm',
+    apiKey: 'viajes_gmapsApiKey'
+  };
+
+  var baseFareInput = document.getElementById('baseFare');
+  var ratePerKmInput = document.getElementById('ratePerKm');
+  var distanceValue = document.getElementById('distanceValue');
+  var fareValue = document.getElementById('fareValue');
+  var startBtn = document.getElementById('startBtn');
+  var stopBtn = document.getElementById('stopBtn');
+  var navBtn = document.getElementById('navBtn');
+  var statusEl = document.getElementById('status');
+  var mapEl = document.getElementById('map');
+  var settingsBtn = document.getElementById('settingsBtn');
+  var settingsDialog = document.getElementById('settingsDialog');
+  var apiKeyInput = document.getElementById('apiKeyInput');
+  var closeSettings = document.getElementById('closeSettings');
+  var installBtn = document.getElementById('installBtn');
+
+  baseFareInput.value = localStorage.getItem(STORAGE.baseFare) || '50';
+  ratePerKmInput.value = localStorage.getItem(STORAGE.ratePerKm) || '10';
+
+  function saveFareConfig() {
+    localStorage.setItem(STORAGE.baseFare, baseFareInput.value);
+    localStorage.setItem(STORAGE.ratePerKm, ratePerKmInput.value);
+    updateFare();
+  }
+  baseFareInput.addEventListener('change', saveFareConfig);
+  ratePerKmInput.addEventListener('change', saveFareConfig);
+
+  var watchId = null;
+  var lastPos = null;
+  var totalDistanceKm = 0;
+  var map = null;
+  var marker = null;
+  var polyline = null;
+  var pathCoords = [];
+
+  function toRad(deg) { return (deg * Math.PI) / 180; }
+
+  function haversineKm(a, b) {
+    var R = 6371;
+    var dLat = toRad(b.lat - a.lat);
+    var dLon = toRad(b.lng - a.lng);
+    var lat1 = toRad(a.lat);
+    var lat2 = toRad(b.lat);
+    var h = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.sin(dLon / 2) * Math.sin(dLon / 2) * Math.cos(lat1) * Math.cos(lat2);
+    var c = 2 * Math.atan2(Math.sqrt(h), Math.sqrt(1 - h));
+    return R * c;
+  }
+
+  function updateDistance() {
+    distanceValue.textContent = totalDistanceKm.toFixed(2) + ' km';
+  }
+
+  function updateFare() {
+    var base = parseFloat(baseFareInput.value) || 0;
+    var rate = parseFloat(ratePerKmInput.value) || 0;
+    var fare = base + rate * totalDistanceKm;
+    fareValue.textContent = '$' + fare.toFixed(0);
+  }
+
+  function updateNavLink(lat, lng) {
+    navBtn.href = 'https://www.google.com/maps/dir/?api=1&destination=' + lat + ',' + lng;
+  }
+
+  function onPosition(position) {
+    var coords = { lat: position.coords.latitude, lng: position.coords.longitude };
+
+    if (lastPos) {
+      var delta = haversineKm(lastPos, coords);
+      if (delta > 0.001) {
+        totalDistanceKm += delta;
+        updateDistance();
+        updateFare();
+      }
+    }
+    lastPos = coords;
+    pathCoords.push(coords);
+    updateNavLink(coords.lat, coords.lng);
+
+    if (map && marker) {
+      var latLng = new google.maps.LatLng(coords.lat, coords.lng);
+      marker.setPosition(latLng);
+      map.panTo(latLng);
+      polyline.setPath(pathCoords.map(function (p) { return new google.maps.LatLng(p.lat, p.lng); }));
+    }
+  }
+
+  function onPositionError(err) {
+    statusEl.textContent = 'Error de ubicación: ' + err.message;
+  }
+
+  startBtn.addEventListener('click', function () {
+    if (!navigator.geolocation) {
+      statusEl.textContent = 'Este navegador no soporta geolocalización.';
+      return;
+    }
+    totalDistanceKm = 0;
+    lastPos = null;
+    pathCoords = [];
+    updateDistance();
+    updateFare();
+    watchId = navigator.geolocation.watchPosition(onPosition, onPositionError, {
+      enableHighAccuracy: true,
+      maximumAge: 1000,
+      timeout: 15000
+    });
+    startBtn.style.display = 'none';
+    stopBtn.style.display = 'block';
+    statusEl.textContent = 'Ruta en curso...';
+  });
+
+  stopBtn.addEventListener('click', function () {
+    if (watchId !== null) {
+      navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+    }
+    startBtn.style.display = 'block';
+    stopBtn.style.display = 'none';
+    statusEl.textContent = 'Ruta detenida. Total: ' + totalDistanceKm.toFixed(2) + ' km.';
+  });
+
+  settingsBtn.addEventListener('click', function () {
+    apiKeyInput.value = localStorage.getItem(STORAGE.apiKey) || '';
+    settingsDialog.showModal();
+  });
+
+  closeSettings.addEventListener('click', function (e) {
+    e.preventDefault();
+    var key = apiKeyInput.value.trim();
+    if (key) {
+      localStorage.setItem(STORAGE.apiKey, key);
+      loadGoogleMaps(key);
+    } else {
+      localStorage.removeItem(STORAGE.apiKey);
+    }
+    settingsDialog.close();
+  });
+
+  function initMap() {
+    mapEl.textContent = '';
+    var center = { lat: 19.4326, lng: -99.1332 };
+    map = new google.maps.Map(mapEl, {
+      center: center,
+      zoom: 15,
+      disableDefaultUI: true,
+      styles: [{ elementType: 'geometry', stylers: [{ color: '#1f2b47' }] }]
+    });
+    marker = new google.maps.Marker({ position: center, map: map });
+    polyline = new google.maps.Polyline({ path: [], strokeColor: '#facc15', strokeWeight: 4 });
+    polyline.setMap(map);
+
+    if (navigator.geolocation) {
+      navigator.geolocation.getCurrentPosition(function (position) {
+        var coords = { lat: position.coords.latitude, lng: position.coords.longitude };
+        map.setCenter(coords);
+        marker.setPosition(coords);
+        updateNavLink(coords.lat, coords.lng);
+      });
+    }
+  }
+  window.initMap = initMap;
+
+  function loadGoogleMaps(key) {
+    if (window.google && window.google.maps) {
+      initMap();
+      return;
+    }
+    var script = document.createElement('script');
+    script.src = 'https://maps.googleapis.com/maps/api/js?key=' + encodeURIComponent(key) + '&callback=initMap';
+    script.async = true;
+    script.onerror = function () {
+      mapEl.textContent = 'No se pudo cargar Google Maps. Verifica tu clave de API.';
+    };
+    document.head.appendChild(script);
+  }
+
+  var savedKey = localStorage.getItem(STORAGE.apiKey);
+  if (savedKey) {
+    loadGoogleMaps(savedKey);
+  } else if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(function (position) {
+      updateNavLink(position.coords.latitude, position.coords.longitude);
+    });
+  }
+
+  updateDistance();
+  updateFare();
+
+  var deferredPrompt = null;
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+  installBtn.addEventListener('click', function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    deferredPrompt.then && deferredPrompt.then(function () { deferredPrompt = null; });
+    installBtn.style.display = 'none';
+  });
+
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>
