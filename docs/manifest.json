@@ -1,0 +1,11 @@
+{
+  "name": "Viajes - Contador para Motomensajería",
+  "short_name": "Viajes",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#1976d2",
+  "theme_color": "#1976d2",
+  "scope": ".",
+  "description": "Calcula distancia recorrida y tarifa de entregas en moto.",
+  "lang": "es"
+}

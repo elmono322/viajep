@@ -13,3 +13,6 @@ local.properties
 # Generated files
 **/build/
 **/captures/
+
+# Local Netlify folder
+.netlify
