@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Viajes - Contador para Motomensajería</title>
+<meta name="theme-color" content="#128C7E" />
+<meta name="description" content="Calculadora de tarifas de entregas con mapa, ruta trazada por direcciones y envío de ubicaciones por WhatsApp." />
+<link rel="manifest" href="manifest.json" />
+<link rel="icon" href="icons/icon-192.png" />
+<link rel="apple-touch-icon" href="icons/icon-192.png" />
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<header class="app-header">
+  <h1>Viajes</h1>
+  <span class="subtitle">Contador para Motomensajería</span>
+</header>
+
+<main>
+  <section id="map" aria-label="Mapa de la ruta"></section>
+
+  <section class="panel" id="tracking-panel">
+    <h2>Recorrido</h2>
+    <div class="stat-row">
+      <div class="stat">
+        <span class="stat-label">Distancia</span>
+        <span class="stat-value" id="distance-value">0.00 km</span>
+      </div>
+      <div class="stat">
+        <span class="stat-label">Tarifa</span>
+        <span class="stat-value" id="fare-value">$0.00</span>
+      </div>
+    </div>
+    <div class="field-row">
+      <label>
+        Tarifa base
+        <input type="number" id="base-fare" min="0" step="0.01" value="1.00" />
+      </label>
+      <label>
+        Tarifa por km
+        <input type="number" id="rate-per-km" min="0" step="0.01" value="0.50" />
+      </label>
+    </div>
+    <div class="button-row">
+      <button id="start-btn" class="btn btn-primary">Iniciar viaje</button>
+      <button id="stop-btn" class="btn btn-danger" disabled>Detener viaje</button>
+    </div>
+  </section>
+
+  <section class="panel" id="addresses-panel">
+    <h2>Direcciones</h2>
+    <p class="hint">Ingresá origen y destino (o agregá paradas) para trazar la ruta en el mapa.</p>
+    <div id="address-list" class="address-list">
+      <div class="address-row" data-role="origin">
+        <span class="address-icon">A</span>
+        <input type="text" class="address-input" placeholder="Dirección de origen" />
+      </div>
+      <div class="address-row" data-role="destination">
+        <span class="address-icon">B</span>
+        <input type="text" class="address-input" placeholder="Dirección de destino" />
+      </div>
+    </div>
+    <div class="button-row">
+      <button id="add-stop-btn" class="btn btn-secondary">+ Agregar parada</button>
+      <button id="use-current-btn" class="btn btn-secondary">Usar mi ubicación como origen</button>
+    </div>
+    <div class="button-row">
+      <button id="trace-route-btn" class="btn btn-primary">Trazar ruta</button>
+      <button id="clear-route-btn" class="btn btn-secondary">Limpiar ruta</button>
+    </div>
+    <div id="route-summary" class="route-summary" hidden></div>
+    <p id="address-status" class="status-msg" role="status"></p>
+  </section>
+
+  <section class="panel" id="whatsapp-panel">
+    <h2>WhatsApp</h2>
+    <p class="hint">Pegá una ubicación compartida desde WhatsApp (o cualquier link de Google Maps) para verla en el mapa, o compartí la ubicación actual/destino por WhatsApp.</p>
+    <div class="field-row">
+      <label class="grow">
+        Ubicación pegada desde WhatsApp
+        <input type="text" id="whatsapp-input" placeholder="Ej: https://maps.google.com/?q=-34.60,-58.38" />
+      </label>
+    </div>
+    <div class="button-row">
+      <button id="open-whatsapp-location-btn" class="btn btn-secondary">Abrir en el mapa</button>
+    </div>
+    <div class="button-row">
+      <button id="share-current-btn" class="btn btn-whatsapp">Enviar mi ubicación por WhatsApp</button>
+      <button id="share-destination-btn" class="btn btn-whatsapp">Enviar destino por WhatsApp</button>
+    </div>
+    <p id="whatsapp-status" class="status-msg" role="status"></p>
+  </section>
+
+  <section class="panel" id="install-panel" hidden>
+    <button id="install-btn" class="btn btn-primary">Instalar aplicación</button>
+  </section>
+</main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
