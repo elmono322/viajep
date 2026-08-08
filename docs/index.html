@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#1976d2" />
+  <title>Viajes - Contador para Motomensajería</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f2f6fb; color: #111; }
+    header { background: #1976d2; color: white; padding: 20px 16px; text-align: center; }
+    header h1 { margin: 0; font-size: 22px; }
+    main { padding: 16px; max-width: 640px; margin: 0 auto; }
+    .card { background: white; border-radius: 14px; box-shadow: 0 8px 24px rgba(0,0,0,0.08); padding: 18px; margin-bottom: 16px; }
+    .card h2 { margin-top: 0; font-size: 16px; }
+    #map { height: 280px; border-radius: 10px; }
+    .stats { display: flex; justify-content: space-around; text-align: center; }
+    .stat .label { display: block; font-size: 13px; color: #666; }
+    .stat span:last-child { font-size: 24px; font-weight: bold; color: #1976d2; }
+    button { background: #1976d2; color: white; border: none; padding: 14px 18px; border-radius: 8px; font-size: 16px; cursor: pointer; width: 100%; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.stop { background: #d32f2f; }
+    label { display: block; margin-bottom: 12px; font-size: 14px; color: #333; }
+    input { width: 100%; padding: 10px; margin-top: 6px; border: 1px solid #ccc; border-radius: 8px; font-size: 15px; }
+    .hint { margin-top: 12px; color: #444; line-height: 1.5; font-size: 14px; }
+    .nav-row { display: flex; gap: 10px; margin-top: 10px; }
+    .nav-row input { flex: 1; }
+    .nav-row button { width: auto; white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Viajes</h1>
+    <p>Contador de distancia y tarifa para motomensajería</p>
+  </header>
+  <main>
+    <div class="card">
+      <div id="map"></div>
+    </div>
+
+    <div class="card stats">
+      <div class="stat">
+        <span class="label">Distancia</span>
+        <span id="distance">0.00 km</span>
+      </div>
+      <div class="stat">
+        <span class="label">Tarifa</span>
+        <span id="fare">$0.00</span>
+      </div>
+    </div>
+
+    <div class="card">
+      <button id="toggleBtn">Iniciar viaje</button>
+      <p id="status" class="hint">Presiona Iniciar para comenzar a registrar el recorrido.</p>
+    </div>
+
+    <div class="card">
+      <h2>Navegación</h2>
+      <div class="nav-row">
+        <input id="destination" placeholder="Dirección de destino" />
+        <button id="navBtn">Abrir en Maps</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Configuración de tarifa</h2>
+      <label>Tarifa base ($)
+        <input id="baseFare" type="number" min="0" step="0.01" />
+      </label>
+      <label>Tarifa por km ($)
+        <input id="rateKm" type="number" min="0" step="0.01" />
+      </label>
+      <button id="saveConfigBtn">Guardar configuración</button>
+    </div>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
