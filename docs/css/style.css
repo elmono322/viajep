@@ -1,0 +1,259 @@
+:root {
+  --wa-green: #128C7E;
+  --wa-green-dark: #075E54;
+  --wa-green-light: #25D366;
+  --bg: #f4f6f5;
+  --panel-bg: #ffffff;
+  --text: #1c2b28;
+  --muted: #62766f;
+  --danger: #d9534f;
+  --border: #dfe7e4;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.app-header {
+  background: linear-gradient(135deg, var(--wa-green-dark), var(--wa-green));
+  color: white;
+  padding: 16px 20px;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.subtitle {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 0 32px;
+}
+
+#map {
+  width: 100%;
+  height: 320px;
+  background: #dde5e2;
+}
+
+.panel {
+  background: var(--panel-bg);
+  margin: 14px 12px;
+  padding: 16px;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+.panel h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: var(--wa-green-dark);
+}
+
+.hint {
+  margin: 0 0 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.stat-row {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  flex: 1;
+  background: var(--bg);
+  border-radius: 10px;
+  padding: 10px 14px;
+  text-align: center;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.stat-value {
+  display: block;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--wa-green-dark);
+}
+
+.field-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.field-row label {
+  flex: 1;
+  min-width: 120px;
+  font-size: 0.8rem;
+  color: var(--muted);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.field-row label.grow {
+  flex: 1 1 100%;
+}
+
+input[type="number"],
+input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+input:focus {
+  outline: 2px solid var(--wa-green-light);
+  outline-offset: 1px;
+}
+
+.button-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.btn {
+  flex: 1;
+  min-width: 140px;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 14px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background: var(--wa-green);
+  color: white;
+}
+
+.btn-secondary {
+  background: var(--bg);
+  color: var(--wa-green-dark);
+  border: 1px solid var(--border);
+}
+
+.btn-danger {
+  background: var(--danger);
+  color: white;
+}
+
+.btn-whatsapp {
+  background: var(--wa-green-light);
+  color: white;
+}
+
+.btn:active {
+  opacity: 0.85;
+}
+
+.address-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.address-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.address-icon {
+  flex: 0 0 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--wa-green-dark);
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.address-row .address-input {
+  flex: 1;
+}
+
+.address-row .remove-stop-btn {
+  flex: 0 0 auto;
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-size: 1.1rem;
+  cursor: pointer;
+  padding: 0 6px;
+}
+
+.route-summary {
+  background: var(--bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  margin-bottom: 10px;
+}
+
+.status-msg {
+  min-height: 1.1em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.status-msg.error {
+  color: var(--danger);
+}
+
+.status-msg.success {
+  color: var(--wa-green-dark);
+}
+
+#install-panel {
+  text-align: center;
+}
+
+@media (min-width: 600px) {
+  #map {
+    height: 400px;
+    border-radius: 0 0 14px 14px;
+  }
+}

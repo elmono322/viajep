@@ -20,8 +20,10 @@ App Android en Kotlin para calcular tarifas de entregas en moto.
 - Android Studio con soporte para Kotlin
 
 ## Publicación como PWA
-En `docs/` se ha agregado una versión web instalable (PWA):
+En `docs/` se ha agregado una versión web instalable (PWA), con mapa (Leaflet + OpenStreetMap), sección de direcciones para trazar rutas (geocodificación con Nominatim y ruteo con OSRM) y envío/apertura de ubicaciones de WhatsApp:
 - `docs/index.html`
+- `docs/css/style.css`
+- `docs/js/app.js`
 - `docs/manifest.json`
 - `docs/sw.js`
 
